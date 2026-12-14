@@ -1,0 +1,14 @@
+in\sharenest\model\User.class
+in\sharenest\service\ItemService.class
+in\sharenest\service\HistoryService$HistoryRow.class
+in\sharenest\service\AuthService.class
+in\sharenest\service\HistoryService.class
+in\sharenest\service\BorrowingService$RequestRow.class
+in\sharenest\util\PasswordUtil.class
+in\sharenest\service\BorrowingService$ReturnReceipt.class
+in\sharenest\Main.class
+in\sharenest\util\CsvExporter.class
+in\sharenest\model\Item.class
+in\sharenest\db\Database.class
+in\sharenest\Main$C.class
+in\sharenest\service\BorrowingService.class

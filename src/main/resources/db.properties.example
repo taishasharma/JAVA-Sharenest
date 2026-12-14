@@ -1,0 +1,4 @@
+
+db.url=jdbc:mysql://localhost:3306/sharenest_cli?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+db.username=root
+db.password=YOUR_MYSQL_PASSWORD

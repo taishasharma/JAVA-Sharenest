@@ -1,0 +1,33 @@
+CREATE DATABASE IF NOT EXISTS sharenest_cli
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE sharenest_cli;
+CREATE TABLE IF NOT EXISTS users (
+ id INT PRIMARY KEY AUTO_INCREMENT, full_name VARCHAR(100) NOT NULL,
+ email VARCHAR(150) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL,
+ role ENUM('USER','ADMIN') NOT NULL DEFAULT 'USER', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS items (
+ id INT PRIMARY KEY AUTO_INCREMENT, owner_id INT NOT NULL, item_name VARCHAR(120) NOT NULL,
+ category VARCHAR(80) NOT NULL, description VARCHAR(500), rental_price DECIMAL(10,2) NOT NULL,
+ is_available BOOLEAN NOT NULL DEFAULT TRUE, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_items_owner FOREIGN KEY(owner_id) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS borrowings (
+ id INT PRIMARY KEY AUTO_INCREMENT, item_id INT NOT NULL, borrower_id INT NOT NULL,
+ borrowed_at DATETIME NOT NULL, due_at DATETIME NOT NULL, returned_at DATETIME NULL,
+ base_amount DECIMAL(10,2) NOT NULL, advance_amount DECIMAL(10,2) NOT NULL,
+ late_fee DECIMAL(10,2) NOT NULL DEFAULT 0, final_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+ status ENUM('ACTIVE','RETURNED') NOT NULL DEFAULT 'ACTIVE', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_borrow_item FOREIGN KEY(item_id) REFERENCES items(id),
+ CONSTRAINT fk_borrow_user FOREIGN KEY(borrower_id) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS payments (
+ id INT PRIMARY KEY AUTO_INCREMENT, borrowing_id INT NOT NULL, user_id INT NOT NULL,
+ amount DECIMAL(10,2) NOT NULL, payment_type ENUM('ADVANCE','FINAL') NOT NULL,
+ paid_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_payment_borrowing FOREIGN KEY(borrowing_id) REFERENCES borrowings(id),
+ CONSTRAINT fk_payment_user FOREIGN KEY(user_id) REFERENCES users(id)
+);
+-- Optional after registering: UPDATE users SET role='ADMIN' WHERE email='your-email@example.com';
